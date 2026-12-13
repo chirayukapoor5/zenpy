@@ -531,3 +531,20 @@ Check out the [documentation](https://zenpy.readthedocs.io/en/latest/zenpy.html)
 
 ### Contributions
 Contributions are very welcome. I've written an explanation of the core ideas of the wrapper in the [Contributors Guide](https://github.com/facetoe/zenpy/wiki/Contributors-Guide).
+
+### AgentShield billing reply pilot
+
+Install the fork and the Guard SDK in a Python 3.12 virtual environment:
+
+```sh
+python -m pip install . "agentshield-guard @ git+https://github.com/chirayukapoor5/agentshield.git@09e1707d6a54600d270b7b8fc8a48adb88f31c63#subdirectory=sdk" pytest responses
+python -m pytest -q tests/test_agentshield_billing.py
+```
+
+Import `billing_reply_tool` from `zenpy.agentshield_billing`. Supply a Zenpy client,
+a ticket ID authorized by your application, a callback that reads permitted reply
+text from your billing record, and a reviewer callback that approves the exact
+ticket and body. Register the returned callable with the agent. The integration
+posts a public ticket comment. Zendesk notification rules determine its audience.
+The test intercepts HTTP locally. A sandbox rollout needs a real billing lookup,
+reviewer identity, single-use approvals and duplicate-delivery handling.
